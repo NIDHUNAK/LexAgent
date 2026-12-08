@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .border-l-3 {
+    border-left-width: 3px;
+  }
+}
+@media print {
+  /* Hide browser UI elements and navigation */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Hide sidebar */
+  aside {
+    display: none !important;
+  }
+
+  /* Make report use full page */
+  body {
+    background: white !important;
+  }
+
+  #print-report {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+  }
+
+  /* Hide AI chat from printed report */
+  #print-report > div:last-child {
+    display: none !important;
+  }
+
+  /* Remove unnecessary shadows */
+  #print-report * {
+    box-shadow: none !important;
+  }
+
+  /* Avoid breaking cards between pages */
+  #print-report > div {
+    break-inside: avoid;
+  }
+}
